@@ -59,7 +59,8 @@
     "next": "다음",
     "scrollTop": "맨 위로 이동",
     "peopleCount": "{count}명",
-    "navAssistantAi": "AI 비서"
+    "navAssistantAi": "AI 비서",
+    "navVisaRoadmap": "비자 로드맵"
   },
   "home": {
     "heroBadge": "유학생 생활 비서",
@@ -2420,5 +2421,13 @@
     "F-6": "결혼이민",
     "H-2": "방문취업",
     "C-3": "단기방문"
+  },
+  "errors": {
+    "title": "문제가 생겼어요",
+    "body": "잠시 후 다시 시도해 주세요. 계속되면 문의해 주세요.",
+    "retry": "다시 시도",
+    "home": "홈으로",
+    "notFoundTitle": "페이지를 찾을 수 없어요",
+    "notFoundBody": "주소가 바뀌었거나 없는 페이지예요."
   }
 }

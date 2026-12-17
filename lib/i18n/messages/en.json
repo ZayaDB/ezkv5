@@ -59,7 +59,8 @@
     "next": "Next",
     "scrollTop": "Back to top",
     "peopleCount": "{count}",
-    "navAssistantAi": "AI assistant"
+    "navAssistantAi": "AI assistant",
+    "navVisaRoadmap": "Visa roadmap"
   },
   "home": {
     "heroBadge": "Life assistant for international students",
@@ -2422,5 +2423,13 @@
     "F-6": "Marriage migrant",
     "H-2": "Working visit",
     "C-3": "Short-term visit"
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "body": "Please try again in a moment. If it keeps happening, contact us.",
+    "retry": "Try again",
+    "home": "Go home",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "This page has moved or does not exist."
   }
 }
