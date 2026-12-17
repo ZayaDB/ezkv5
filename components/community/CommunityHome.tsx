@@ -11,7 +11,7 @@ import { useAuth } from "@/lib/contexts/AuthContext";
 import { communityCategoryLabel } from "@/lib/lectures/categories";
 import { PageIntro, PageShell, ui } from "@/components/lnk/ui";
 
-type Tab = "feed" | "groups" | "jobs";
+type Tab = "feed" | "groups";
 
 /* LNK 디자인 체계: 소개 + 밑줄 탭 + 본문 / 오른쪽 안내 카드 */
 export default function CommunityHome({
@@ -28,13 +28,12 @@ export default function CommunityHome({
   const [tab, setTab] = useState<Tab>(initialTab);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).get("tab");
-    if (q === "jobs" || q === "groups") setTab(q);
+    if (q === "groups") setTab(q);
   }, []);
 
   const tabs: { id: Tab; label: string }[] = [
     { id: "feed", label: t("tabFeed") },
     { id: "groups", label: `${t("tabGroups")} (${groups.length})` },
-    { id: "jobs", label: t("tabJobs") },
   ];
 
   return (
@@ -79,12 +78,6 @@ export default function CommunityHome({
       <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="min-w-0">
           {tab === "feed" && <PublicFeedSection feedType="community" />}
-          {tab === "jobs" && (
-            <div className="flex flex-col gap-4">
-              <p className={`text-sm ${ui.muted}`}>{t("jobsHint")}</p>
-              <PublicFeedSection feedType="freelancer" />
-            </div>
-          )}
           {tab === "groups" &&
             (groups.length === 0 ? (
               <div className={`${ui.card} px-6 py-10 text-center text-sm ${ui.muted}`}>{t("noGroups")}</div>
