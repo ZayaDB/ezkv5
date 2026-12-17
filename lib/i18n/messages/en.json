@@ -60,7 +60,8 @@
     "scrollTop": "Back to top",
     "peopleCount": "{count}",
     "navAssistantAi": "AI assistant",
-    "navVisaRoadmap": "Visa roadmap"
+    "navVisaRoadmap": "Visa roadmap",
+    "navPricing": "Pricing"
   },
   "home": {
     "heroBadge": "Life assistant for international students",
@@ -2431,5 +2432,49 @@
     "home": "Go home",
     "notFoundTitle": "Page not found",
     "notFoundBody": "This page has moved or does not exist."
+  },
+  "pricing": {
+    "metaTitle": "Pricing",
+    "eyebrow": "Pricing",
+    "title": "Your visa plan for ₩9,900 a month",
+    "lead": "Visa alerts and basic document checklists are free. Your personal visa roadmap, all the way to permanent residence, comes with a subscription.",
+    "won": " KRW",
+    "perMonth": "/ month",
+    "yearly": "{price} if paid yearly",
+    "free": "Free",
+    "freeForever": "Free, always",
+    "recommended": "Recommended",
+    "comingSoon": "Coming soon",
+    "startFree": "Start for free",
+    "startFreeFirst": "Start for free first",
+    "note": "Prices include VAT. Visa filing services are not included, and the immigration office makes the final decision.",
+    "plans": {
+      "free": {
+        "name": "Free",
+        "for": "Students just starting life in Korea"
+      },
+      "basic": {
+        "name": "Basic",
+        "for": "Students who want a real visa plan"
+      },
+      "plus": {
+        "name": "Plus",
+        "for": "Students who also want expert advice"
+      }
+    },
+    "features": {
+      "visaAlert": "Visa expiry D-day alert",
+      "checklist": "Basic document checklist for your visa",
+      "community": "Read the community",
+      "replayOne": "1 live class replay a month",
+      "roadmapFull": "Your full visa roadmap to permanent residence (deadlines, documents, alerts)",
+      "liveAll": "Join live classes and watch every replay",
+      "mentorQa3": "3 questions a month to senior mentors",
+      "aiMore": "More use of the visa AI assistant",
+      "allBasic": "Everything in Basic",
+      "expertMsg2": "2 message consultations a month with an immigration administrator",
+      "expertVideo": "1 video consultation per quarter (20 min)",
+      "docReview": "1 document check a month before you file"
+    }
   }
 }

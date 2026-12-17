@@ -166,6 +166,12 @@ export default function Header() {
               >
                 {t("koreaLife")}
               </Link>
+              <Link
+                href={getLocalizedPath("/pricing")}
+                className="text-[16px] font-bold text-gray-600 dark:text-slate-200 hover:text-primary-500 transition-colors"
+              >
+                {t("navPricing")}
+              </Link>
             </div>
           </div>
 
@@ -487,6 +493,13 @@ export default function Header() {
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {t("koreaLife")}
+              </Link>
+              <Link
+                href={getLocalizedPath("/pricing")}
+                className="text-gray-600 hover:text-primary-500 transition-colors"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {t("navPricing")}
               </Link>
 
               {isAuthenticated ? (
