@@ -137,6 +137,12 @@ export default function Header() {
           <div className="hidden md:flex items-center justify-start min-w-0">
             <div className="flex items-center gap-5 lg:gap-6 whitespace-nowrap ml-3 lg:ml-5">
               <Link
+                href={getLocalizedPath("/my/dashboard")}
+                className="text-[16px] font-bold text-brand dark:text-teal-dark hover:text-primary-500 transition-colors"
+              >
+                {t("navVisaRoadmap")}
+              </Link>
+              <Link
                 href={getLocalizedPath("/lectures")}
                 className="text-[16px] font-bold text-gray-600 dark:text-slate-200 hover:text-primary-500 transition-colors"
               >
@@ -159,6 +165,12 @@ export default function Header() {
                 className="text-[16px] font-bold text-gray-600 dark:text-slate-200 hover:text-primary-500 transition-colors"
               >
                 {t("koreaLife")}
+              </Link>
+              <Link
+                href={getLocalizedPath("/pricing")}
+                className="text-[16px] font-bold text-gray-600 dark:text-slate-200 hover:text-primary-500 transition-colors"
+              >
+                {t("navPricing")}
               </Link>
             </div>
           </div>
@@ -448,6 +460,13 @@ export default function Header() {
                 </span>
               </button>
               <Link
+                href={getLocalizedPath("/my/dashboard")}
+                className="font-bold text-brand hover:text-primary-500 transition-colors"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {t("navVisaRoadmap")}
+              </Link>
+              <Link
                 href={getLocalizedPath("/lectures")}
                 className="text-gray-600 hover:text-primary-500 transition-colors"
                 onClick={() => setMobileMenuOpen(false)}
@@ -474,6 +493,13 @@ export default function Header() {
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {t("koreaLife")}
+              </Link>
+              <Link
+                href={getLocalizedPath("/pricing")}
+                className="text-gray-600 hover:text-primary-500 transition-colors"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {t("navPricing")}
               </Link>
 
               {isAuthenticated ? (

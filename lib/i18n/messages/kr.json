@@ -59,7 +59,9 @@
     "next": "다음",
     "scrollTop": "맨 위로 이동",
     "peopleCount": "{count}명",
-    "navAssistantAi": "AI 비서"
+    "navAssistantAi": "AI 비서",
+    "navVisaRoadmap": "비자 로드맵",
+    "navPricing": "요금제"
   },
   "home": {
     "heroBadge": "유학생 생활 비서",
@@ -2420,5 +2422,57 @@
     "F-6": "결혼이민",
     "H-2": "방문취업",
     "C-3": "단기방문"
+  },
+  "errors": {
+    "title": "문제가 생겼어요",
+    "body": "잠시 후 다시 시도해 주세요. 계속되면 문의해 주세요.",
+    "retry": "다시 시도",
+    "home": "홈으로",
+    "notFoundTitle": "페이지를 찾을 수 없어요",
+    "notFoundBody": "주소가 바뀌었거나 없는 페이지예요."
+  },
+  "pricing": {
+    "metaTitle": "요금제",
+    "eyebrow": "요금제",
+    "title": "내 비자 계획, 한 달 9,900원",
+    "lead": "비자 알림과 기본 서류 체크리스트는 무료예요. 영주권까지 이어지는 내 비자 로드맵은 구독으로 이용해요.",
+    "won": "원",
+    "perMonth": "/ 월",
+    "yearly": "1년 결제 시 {price}",
+    "free": "무료",
+    "freeForever": "계속 무료",
+    "recommended": "추천",
+    "comingSoon": "곧 시작해요",
+    "startFree": "무료로 시작하기",
+    "startFreeFirst": "먼저 무료로 시작하기",
+    "note": "가격은 부가세 포함이에요. 비자 서류 대행은 구독에 포함되지 않으며, 최종 판단은 출입국·외국인관서가 해요.",
+    "plans": {
+      "free": {
+        "name": "무료",
+        "for": "한국 생활을 막 시작한 유학생"
+      },
+      "basic": {
+        "name": "Basic",
+        "for": "비자 계획을 제대로 세우고 싶은 유학생"
+      },
+      "plus": {
+        "name": "Plus",
+        "for": "전문가 상담까지 받고 싶은 유학생"
+      }
+    },
+    "features": {
+      "visaAlert": "비자 만료 D-day 알림",
+      "checklist": "체류자격별 기본 서류 체크리스트",
+      "community": "커뮤니티 보기",
+      "replayOne": "라이브 수업 다시보기 월 1편",
+      "roadmapFull": "영주권까지 이어지는 내 비자 로드맵 전체 (마감일·서류·알림)",
+      "liveAll": "라이브 수업 참여와 모든 다시보기",
+      "mentorQa3": "선배 멘토에게 질문 월 3건",
+      "aiMore": "비자 AI 비서 더 많이 쓰기",
+      "allBasic": "Basic의 모든 기능",
+      "expertMsg2": "행정사 메시지 상담 월 2건",
+      "expertVideo": "행정사 화상 상담 분기 1회 (20분)",
+      "docReview": "제출 전 서류 검토 월 1회"
+    }
   }
 }
