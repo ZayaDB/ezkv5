@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowRight } from "lucide-react";
 import type { Mentor } from "@/types";
@@ -39,10 +40,19 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const lang = locale === "kr" ? "ko" : locale;
 
   let expert: { name: string; photo: string | null; href: string } | null = null;
+  let expertCard: { name: string; photo: string | null; href: string; title: string; facts: string[] } | null = null;
   try {
     const { mentors } = await queryMentorsSupabase({ limit: 30 });
     const m: Mentor | undefined = mentors.find((x) => x.verified && x.photo);
-    if (m) expert = { name: m.name, photo: m.photo ?? null, href: `/${locale}/mentors/${m.id}` };
+    if (m) {
+      expert = { name: m.name, photo: m.photo ?? null, href: `/${locale}/mentors/${m.id}` };
+      // 실제 프로필에 있는 정보만 보여 준다.
+      const facts = [m.careerSummary, m.education, m.specialties?.slice(0, 3).join(" · ")]
+        .map((x) => (x ?? "").trim())
+        .filter(Boolean)
+        .slice(0, 2);
+      expertCard = { ...expert, title: m.title, facts };
+    }
   } catch {
     expert = null;
   }
@@ -76,6 +86,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               {t("cta2")}
             </Link>
           </div>
+          <Link href={`/${locale}/signup`} className="mt-5 inline-flex min-h-11 items-center gap-1.5 text-[16px] font-semibold text-brand underline-offset-4 hover:underline dark:text-teal-dark">
+            {tb("freeChecklist")}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <p className="mt-2 text-[15px] text-[#6b7684] dark:text-snow-muted">{tb("makerLine")}</p>
         </div>
         <div className="w-full max-w-[420px] flex-[1_1_340px] rounded-[32px] bg-[#f2f4f6] p-8 dark:bg-night-card" aria-label={t("exampleLabel")}>
           <p className="text-[15px] text-[#6b7684] dark:text-snow-muted">{t("exampleLabel")}</p>
@@ -171,6 +186,39 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <p className="mt-2.5 text-[15px] leading-[1.75] text-[#47605b]">{w.body}</p>
             </div>
           ))}
+        </div>
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          {expertCard ? (
+            <Link href={expertCard.href} className="flex items-start gap-5 rounded-[28px] bg-[#f2f4f6] p-7 text-[#191f28] no-underline transition-colors hover:bg-[#e5e8eb] dark:bg-night-card dark:text-snow" data-reveal>
+              <span className="relative h-20 w-20 flex-none overflow-hidden rounded-full bg-[#d1d6db]">
+                {expertCard.photo ? <Image src={expertCard.photo} alt={expertCard.name} fill sizes="80px" className="object-cover" /> : null}
+              </span>
+              <span className="flex min-w-0 flex-col gap-1.5">
+                <span className="text-[14px] font-semibold text-brand dark:text-teal-dark">{tb("expertLabel")}</span>
+                <span className="text-[22px] font-bold">{expertCard.name}</span>
+                {expertCard.title ? <span className="text-[15px] font-semibold">{expertCard.title}</span> : null}
+                {expertCard.facts.map((f) => (
+                  <span key={f} className="text-[14px] leading-[1.6] text-[#4e5968] dark:text-snow-muted">{f}</span>
+                ))}
+                <span className="mt-1 inline-flex items-center gap-1 text-[14px] font-semibold text-brand dark:text-teal-dark">
+                  {tb("expertCta")}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </span>
+              </span>
+            </Link>
+          ) : null}
+          <div className="flex items-start gap-5 rounded-[28px] bg-[#191f28] p-7 text-white" data-reveal style={{ ["--d" as string]: ".1s" }}>
+            <span aria-hidden="true" className="flex h-20 w-20 flex-none items-center justify-center rounded-full bg-brand text-[36px] font-bold text-white">Z</span>
+            <span className="flex min-w-0 flex-col gap-1.5">
+              <span className="text-[14px] font-semibold text-[#9fe0d2]">{tb("makerLabel")}</span>
+              <span className="text-[22px] font-bold">{tb("makerName")}</span>
+              <span className="text-[15px] leading-[1.65] text-[#d1d6db]">{tb("makerBody")}</span>
+              <Link href={`/${locale}/my/inquiries`} className="mt-1 inline-flex min-h-11 items-center gap-1 self-start text-[14px] font-semibold text-[#9fe0d2] no-underline hover:underline">
+                {tb("makerCta")}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </span>
+          </div>
         </div>
       </section>
 
