@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowRight } from "lucide-react";
 import type { Mentor } from "@/types";
@@ -11,6 +12,7 @@ import AskList, { AskButton } from "@/components/home/b3/AskList";
 import { HeroStart, TourButton } from "@/components/home/b3/HeroStart";
 import FirstVisitGuide from "@/components/home/b3/FirstVisitGuide";
 import VisaChip from "@/components/visa/VisaChip";
+import PlanCards from "@/components/pricing/PlanCards";
 import "./home.css";
 
 export const revalidate = 3600;
@@ -26,10 +28,19 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: "homeB" });
 
   let expert: { name: string; photo: string | null; href: string } | null = null;
+  let expertCard: { name: string; photo: string | null; href: string; title: string; facts: string[] } | null = null;
   try {
     const { mentors } = await queryMentorsSupabase({ limit: 30 });
     const m: Mentor | undefined = mentors.find((x) => x.verified && x.photo);
-    if (m) expert = { name: m.name, photo: m.photo ?? null, href: `/${locale}/mentors/${m.id}` };
+    if (m) {
+      expert = { name: m.name, photo: m.photo ?? null, href: `/${locale}/mentors/${m.id}` };
+      // 실제 프로필에 있는 정보만 보여 준다.
+      const facts = [m.careerSummary, m.education, m.specialties?.slice(0, 3).join(" · ")]
+        .map((x) => (x ?? "").trim())
+        .filter(Boolean)
+        .slice(0, 2);
+      expertCard = { ...expert, title: m.title, facts };
+    }
   } catch {
     expert = null;
   }
@@ -53,6 +64,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 </a>
                 <HeroStart />
               </div>
+              <Link href={`/${locale}/signup`} className="b3-free-link">
+                {t("freeChecklist")}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <p className="text-[14px] font-bold text-[#cfe9e2]">{t("makerLine")}</p>
               <TourButton />
             </div>
             <div className="b3-hero-card flex min-w-0 max-w-[360px] flex-[1_1_280px] flex-col gap-3 animate-fade-up [animation-delay:.12s]">
@@ -103,6 +119,20 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
+      {/* 요금제 */}
+      <section id="pricing" className="b3-wrap pb-24 pt-8 md:pb-28">
+        <div className="mb-10 max-w-[720px]" data-reveal>
+          <h2 className="b3-h2">{t("priceTitle")}</h2>
+          <p className="b3-lead">{t("priceSub")}</p>
+        </div>
+        <div data-reveal style={{ ["--d" as string]: ".08s" }}>
+          <PlanCards locale={locale} level={3} />
+        </div>
+        <Link href={`/${locale}/pricing`} className="b3-btn b3-btn-ghost mt-8">
+          {t("priceMore")}
+        </Link>
+      </section>
+
       {/* 질문 */}
       <section id="ask" className="b3-ask py-20 md:py-28">
         <div className="b3-wrap flex flex-wrap gap-12" data-tour-ring>
@@ -134,6 +164,40 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <p className="mt-2.5 text-[15px] leading-[1.75] text-[#47605b]">{w.body}</p>
             </div>
           ))}
+        </div>
+
+        <div className="b3-people">
+          {expertCard ? (
+            <Link href={expertCard.href} className="b3-person" data-reveal>
+              <div className="b3-person-photo">
+                {expertCard.photo ? <Image src={expertCard.photo} alt={expertCard.name} fill sizes="120px" className="object-cover" /> : null}
+              </div>
+              <div className="flex min-w-0 flex-col gap-2">
+                <span className="text-[13px] font-extrabold text-[#1f6f62]">{t("expertLabel")}</span>
+                <span className="text-[24px] font-extrabold tracking-[-0.02em]">{expertCard.name}</span>
+                {expertCard.title ? <span className="text-[15px] font-bold">{expertCard.title}</span> : null}
+                {expertCard.facts.map((f) => (
+                  <span key={f} className="text-[14px] leading-[1.6] text-[#47605b]">{f}</span>
+                ))}
+                <span className="mt-1 inline-flex items-center gap-1.5 text-[14px] font-extrabold text-[#14564c]">
+                  {t("expertCta")}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </span>
+              </div>
+            </Link>
+          ) : null}
+          <div className="b3-person b3-person-maker" data-reveal style={{ ["--d" as string]: ".1s" }}>
+            <div className="b3-person-mark" aria-hidden="true">Z</div>
+            <div className="flex min-w-0 flex-col gap-2">
+              <span className="text-[13px] font-extrabold text-[#ffcf3f]">{t("makerLabel")}</span>
+              <span className="text-[24px] font-extrabold tracking-[-0.02em]">{t("makerName")}</span>
+              <span className="text-[15px] leading-[1.65] text-[#c4d3cf]">{t("makerBody")}</span>
+              <Link href={`/${locale}/my/inquiries`} className="mt-1 inline-flex items-center gap-1.5 self-start text-[14px] font-extrabold text-[#ffcf3f]">
+                {t("makerCta")}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
