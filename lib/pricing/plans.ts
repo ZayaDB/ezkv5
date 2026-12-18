@@ -21,7 +21,7 @@ export const PLANS: Plan[] = [
     featureKeys: ["roadmapFull", "liveAll", "mentorQa3", "aiMore"],
     highlighted: true,
   },
-  { id: "plus", monthlyKrw: 24900, yearlyKrw: 229000, featureKeys: ["allBasic", "expertMsg2", "expertVideo", "docReview"] },
+  { id: "plus", monthlyKrw: 24900, yearlyKrw: 229000, featureKeys: ["allBasic", "expertMsg4", "docReview"] },
 ];
 
 /** 유료 결제가 열렸는지. 결제 연동 전까지 false. */

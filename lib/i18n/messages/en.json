@@ -2472,9 +2472,8 @@
       "mentorQa3": "3 questions a month to senior mentors",
       "aiMore": "More use of the visa AI assistant",
       "allBasic": "Everything in Basic",
-      "expertMsg2": "2 message consultations a month with an immigration administrator",
-      "expertVideo": "1 video consultation per quarter (20 min)",
-      "docReview": "1 document check a month before you file"
+      "docReview": "1 document check a month before you file",
+      "expertMsg4": "4 message consultations a month with an immigration administrator"
     }
   }
 }
