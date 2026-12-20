@@ -1,9 +1,18 @@
 import Link from "next/link";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { ArrowRight } from "lucide-react";
+import type { Mentor } from "@/types";
+import { queryMentorsSupabase } from "@/lib/supabase/public-queries";
 import { CURRENT_VISAS } from "@/lib/visa/types";
 import { PLANS } from "@/lib/pricing/plans";
 import VisaChip from "@/components/visa/VisaChip";
 import SnapScroll from "@/components/home/SnapScroll";
+import RevealRoot from "@/components/home/b3/RevealRoot";
+import HowSplit from "@/components/home/b3/HowSplit";
+import ServiceGrid from "@/components/home/b3/ServiceGrid";
+import AskList, { AskButton } from "@/components/home/b3/AskList";
+import FirstVisitGuide from "@/components/home/b3/FirstVisitGuide";
+import "./home.css";
 
 export const revalidate = 3600;
 
@@ -25,8 +34,22 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const won = (n: number) => `${n.toLocaleString("ko-KR")}${tp("won")}`;
   const features = t.raw("features") as { title: string; body: string }[];
   const checklist = t.raw("exampleChecklist") as string[];
+  const tb = await getTranslations({ locale, namespace: "homeB" });
+  const why = tb.raw("why") as { title: string; body: string }[];
+  const lang = locale === "kr" ? "ko" : locale;
+
+  let expert: { name: string; photo: string | null; href: string } | null = null;
+  try {
+    const { mentors } = await queryMentorsSupabase({ limit: 30 });
+    const m: Mentor | undefined = mentors.find((x) => x.verified && x.photo);
+    if (m) expert = { name: m.name, photo: m.photo ?? null, href: `/${locale}/mentors/${m.id}` };
+  } catch {
+    expert = null;
+  }
+
 
   return (
+    <RevealRoot lang={lang}>
     <div className="bg-white tracking-[-0.02em] text-[#191f28] dark:bg-night dark:text-snow">
       <SnapScroll />
       {/* 1. 첫 화면 */}
@@ -77,6 +100,29 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
+      {/* 이용 방법: 분할 스크롤 */}
+      <section data-snap id="how" className="min-h-[calc(100svh-80px)]  b3-wrap pb-16 pt-24 md:pb-20 md:pt-32">
+        <h2 className="b3-h2 mb-10 max-w-[760px] md:mb-14" data-reveal>
+          {tb("howTitle")}
+        </h2>
+        <div data-tour-ring>
+          <HowSplit expert={expert} />
+        </div>
+      </section>
+
+      {/* 서비스 */}
+      <section data-snap id="services" className="flex min-h-[calc(100svh-80px)] flex-col justify-center b3-wrap pb-24 pt-16 md:pb-28 md:pt-20">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-6" data-reveal>
+          <div className="max-w-[660px]">
+            <h2 className="b3-h2">{tb("svcTitle")}</h2>
+            <p className="b3-lead">{tb("svcSub")}</p>
+          </div>
+        </div>
+        <div data-tour-ring data-reveal style={{ ["--d" as string]: ".08s" }}>
+          <ServiceGrid />
+        </div>
+      </section>
+
       {/* 2. LNK가 하는 일 */}
       <section data-snap className="flex min-h-[calc(100svh-80px)] snap-start snap-always items-center justify-center px-6 py-20 md:px-8">
         <div className="w-full max-w-[1200px] text-center">
@@ -91,6 +137,40 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* 질문 */}
+      <section data-snap id="ask" className="flex min-h-[calc(100svh-80px)] flex-col justify-center b3-ask py-20 md:py-28">
+        <div className="b3-wrap flex flex-wrap gap-12" data-tour-ring>
+          <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-5" data-reveal>
+            <h2 className="b3-h2">{tb("askTitle")}</h2>
+            <p className="text-[17px] leading-[1.65] text-[#2d2a12]">{tb("askSub")}</p>
+            <div className="flex flex-wrap gap-3">
+              <AskButton label={tb("askCta")} />
+              <Link href={`/${locale}/community`} className="b3-btn b3-btn-ghost">
+                {tb("askCta2")}
+              </Link>
+            </div>
+          </div>
+          <div className="min-w-0 flex-[999_1_520px]" data-reveal style={{ ["--d" as string]: ".1s" }}>
+            <AskList />
+          </div>
+        </div>
+      </section>
+
+      {/* 근거 */}
+      <section data-snap className="flex min-h-[calc(100svh-80px)] flex-col justify-center b3-wrap py-24 md:py-28">
+        <h2 className="b3-h2 mb-10 max-w-[760px]" data-reveal>
+          {tb("whyTitle")}
+        </h2>
+        <div className="b3-why">
+          {why.map((w, i) => (
+            <div key={w.title} data-reveal style={{ ["--d" as string]: `${i * 0.1}s` }}>
+              <h3 className="text-[20px] font-extrabold tracking-[-0.02em]">{w.title}</h3>
+              <p className="mt-2.5 text-[15px] leading-[1.75] text-[#47605b]">{w.body}</p>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -123,6 +203,25 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </Link>
         </div>
       </section>
+      {/* 마무리 */}
+      <section data-snap className="flex min-h-[calc(100svh-80px)] flex-col justify-center b3-close">
+        <div className="b3-close-box" data-reveal>
+          <div className="relative z-[1] flex max-w-[820px] flex-col gap-6">
+            <h2 className="text-[clamp(32px,5vw,64px)] font-extrabold leading-[1.08] tracking-[-0.035em]">{tb("closeTitle")}</h2>
+            <p className="text-[17px] text-[#c4d3cf]">{tb("closeSub")}</p>
+            <ul className="flex flex-wrap gap-2.5">
+              {CURRENT_VISAS.map((v) => (
+                <li key={v}>
+                  <VisaChip code={v} className="b3-visa-chip" />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
     </div>
+      <FirstVisitGuide />
+    </RevealRoot>
   );
 }

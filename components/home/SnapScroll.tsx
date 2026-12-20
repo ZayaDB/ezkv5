@@ -16,7 +16,9 @@ export default function SnapScroll() {
     const root = document.documentElement;
     const desktop = window.matchMedia("(min-width: 768px) and (min-height: 600px)");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let lockUntil = 0;
+    let animatingUntil = 0;
+    let lastWheel = 0;
+    let gestureUsed = false;
 
     const targets = () =>
       [...document.querySelectorAll<HTMLElement>("[data-snap], footer")].map((el) =>
@@ -28,7 +30,12 @@ export default function SnapScroll() {
     const onWheel = (e: WheelEvent) => {
       if (!desktop.matches || e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
       const now = Date.now();
-      if (now < lockUntil) {
+      // 트랙패드·휠은 한 번 굴려도 이벤트가 여러 번(관성) 온다.
+      // 이벤트 사이 간격이 220ms 안이면 같은 동작으로 보고 한 번만 넘긴다.
+      const newGesture = now - lastWheel > 220;
+      lastWheel = now;
+      if (newGesture) gestureUsed = false;
+      if (now < animatingUntil || gestureUsed) {
         e.preventDefault();
         return;
       }
@@ -41,11 +48,13 @@ export default function SnapScroll() {
       if (idx >= 0 && idx < tops.length - 1) {
         const sectionEnd = tops[idx + 1] + HEADER;
         if (down && sectionEnd > viewBottom + 2) return;
+        if (!down && y > tops[idx] + 2) return;
       }
       const next = down ? tops.find((t) => t > y + 2) : [...tops].reverse().find((t) => t < y - 2);
       if (next === undefined) return;
       e.preventDefault();
-      lockUntil = now + 900;
+      gestureUsed = true;
+      animatingUntil = now + 700;
       window.scrollTo({ top: Math.max(0, next), behavior: reduce.matches ? "auto" : "smooth" });
     };
 
