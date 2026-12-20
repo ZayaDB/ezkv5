@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
@@ -15,7 +15,7 @@ const CHOICES = [
   { label: "이다", right: false },
 ];
 
-/** Skola식 분할: 왼쪽 화면은 고정, 오른쪽 단계가 스크롤되면 화면이 따라 바뀜. */
+/** 4단계 소개: 오른쪽 단계를 누르거나(넓은 화면은 마우스를 올려도) 왼쪽 화면이 바뀜. 한 화면 안에 다 들어감. */
 export default function HowSplit({ expert }: { expert: Expert }) {
   const t = useTranslations("homeB");
   const locale = useLocale();
@@ -24,25 +24,6 @@ export default function HowSplit({ expert }: { expert: Expert }) {
   const [cur, setCur] = useState(0);
   const [pick, setPick] = useState<number | null>(null);
   const refs = useRef<(HTMLLIElement | null)[]>([]);
-
-  useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return;
-    // 넓은 화면에서만 스크롤 연동 (좁은 화면은 가로로 넘기는 단계 카드)
-    if (!window.matchMedia("(min-width: 960px)").matches) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            const i = Number((e.target as HTMLElement).dataset.step);
-            if (!Number.isNaN(i)) setCur(i);
-          }
-        });
-      },
-      { rootMargin: "-45% 0px -45% 0px" }
-    );
-    refs.current.forEach((el) => el && io.observe(el));
-    return () => io.disconnect();
-  }, []);
 
   const go = (path: string) => {
     const target = `/${locale}${path}`;
@@ -66,8 +47,8 @@ export default function HowSplit({ expert }: { expert: Expert }) {
       {/* 고정 화면 */}
       <div className="b3-stage" aria-live="polite">
         <div className="flex items-center justify-between text-[13px] font-extrabold">
-          <span className="text-[#9fe0d2]">{cur + 1} / 4</span>
-          <span className="text-[#ffcf3f]">{steps[cur]?.tag}</span>
+          <span className="text-[#4e5968]">{cur + 1} / 4</span>
+          <span className="text-[#1f6f62]">{steps[cur]?.tag}</span>
         </div>
         <div className="b3-screen">
           {cur === 0 && (
@@ -149,7 +130,7 @@ export default function HowSplit({ expert }: { expert: Expert }) {
             </div>
           )}
         </div>
-        <Link href={stepHref[cur]} className="b3-btn b3-btn-sun self-start">
+        <Link href={stepHref[cur]} className="inline-flex h-12 items-center gap-2 self-start rounded-2xl bg-brand px-5 text-[15px] font-semibold text-white no-underline hover:bg-brand-deep">
           {t("stepCta")}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
@@ -159,7 +140,7 @@ export default function HowSplit({ expert }: { expert: Expert }) {
       <ol className="b3-steps">
         {steps.map((s, i) => (
           <li key={s.title} data-step={i} ref={(el) => { refs.current[i] = el; }}>
-            <button type="button" onClick={() => setCur(i)} aria-current={cur === i ? "step" : undefined} className={`b3-step ${cur === i ? "is-on" : ""}`}>
+            <button type="button" onClick={() => setCur(i)} onMouseEnter={() => setCur(i)} onFocus={() => setCur(i)} aria-current={cur === i ? "step" : undefined} className={`b3-step ${cur === i ? "is-on" : ""}`}>
               <span className="b3-step-n">0{i + 1}</span>
               <span className="b3-step-t">{s.title}</span>
               <span className="b3-step-b">{s.body}</span>
