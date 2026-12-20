@@ -1310,112 +1310,39 @@
     "lectures": {}
   },
   "homeV2": {
-    "heroPill": "For international students in Korea",
-    "heroTitle": [
-      "Visas and deadlines on a roadmap,",
-      "people as mentors,",
-      "study as courses."
+    "eyebrow": "For Mongolian students in Korea",
+    "title": "From your visa today\nto permanent residence",
+    "sub": "Enter your visa type and expiry date, and we show your next step and the documents you need, with deadlines. 한국어 · English · Монгол",
+    "pickVisa": "Pick your visa to start",
+    "cta": "Make my roadmap — free",
+    "cta2": "See pricing",
+    "exampleLabel": "Example · D-2 student",
+    "exampleTitle": "Time to prepare your\nvisa extension documents",
+    "exampleDue": "by January 20",
+    "exampleChecklist": [
+      "Certificate of enrollment",
+      "Transcript",
+      "Bank balance certificate"
     ],
-    "heroBody": "A daily-life assistant for international students in Korea. Enter your expiry dates to get a roadmap, and when you get stuck, you're connected to mentors and courses.",
-    "ctaCourses": "Browse courses",
-    "ctaGuide": "Korea life guide",
-    "metaTargetLabel": "For",
-    "metaTarget": "Incoming and current students · foreign residents",
-    "metaFeaturesLabel": "Features",
-    "metaFeatures": "Roadmap · AI assistant · Mentor sessions · Live classes · Community",
-    "heroCaption": "A new start in Korea, made clearer.",
-    "heroAlt": "A roadmap over the Seoul night skyline linking visa, schedule and mentors",
-    "guideEyebrow": "Life in Korea",
-    "guideTitle": "Practical guides for everyday questions.",
-    "guideBody": "Answers to common questions, from arrival to jobs. For visa, legal and health decisions, always double-check with the official source.",
-    "guides": [
+    "whatTitle": "What LNK does",
+    "whatSub": "Less visa worry. Just your next step.",
+    "features": [
       {
-        "title": "Arrival",
-        "body": "Documents, packing, first steps"
+        "title": "Your visa roadmap",
+        "body": "From D-2 to E-7, F-2-7 and F-5. Steps, documents and deadlines based on the Ministry of Justice stay manual."
       },
       {
-        "title": "Study",
-        "body": "Campus life and academic calendar"
+        "title": "Visa AI assistant",
+        "body": "Ask in Mongolian. It answers only from the manual and hands you to a person when it cannot be sure."
       },
       {
-        "title": "Housing",
-        "body": "Finding a place and what to check"
-      },
-      {
-        "title": "Health care",
-        "body": "Care options and official resources"
-      },
-      {
-        "title": "Daily essentials",
-        "body": "Transport · Banking · Phone"
-      },
-      {
-        "title": "Jobs · Career",
-        "body": "Career planning and rules to check"
+        "title": "Chat with an immigration administrator",
+        "body": "Not sure your documents are right? Ask a licensed administrator by chat."
       }
     ],
-    "guideBadge": "Check official sources first",
-    "guideNote": "Always confirm visa, legal and health information with the relevant official agency.",
-    "stepsEyebrow": "A clearer next step",
-    "stepsTitle": "Start from where you are.",
-    "steps": [
-      {
-        "title": "Start with the guide",
-        "body": "Use the Korea life guide and the AI assistant to sort out what to do now."
-      },
-      {
-        "title": "Talk to a mentor",
-        "body": "Book a 1:1 session with a mentor who has walked the same path."
-      },
-      {
-        "title": "Learn in class",
-        "body": "Join live classes, and watch the replay of any class you missed."
-      }
-    ],
-    "plannedEyebrow": "With people",
-    "plannedTitle": "You don't have to figure it out alone.",
-    "plannedBody": "Connect right away with experienced mentors and students in the same situation.",
-    "planned": [
-      {
-        "name": "Mentor sessions",
-        "purpose": "Ask someone who has been there",
-        "body": "Book a 1:1 session about visas, housing or jobs at a time that suits you."
-      },
-      {
-        "name": "Community",
-        "purpose": "Share with students in the same situation",
-        "body": "Ask questions and share experiences in groups by school, area or interest."
-      }
-    ],
-    "principlesTitle": "The principles LNK keeps.",
-    "principles": [
-      "We don't present unverified information as fact.",
-      "For visas, law and health, we always point to official sources first."
-    ],
-    "faqEyebrow": "Before you start",
-    "faqTitle": "Common questions.",
-    "faqs": [
-      {
-        "q": "How do I take a course?",
-        "a": "Enroll on the course page (paid courses go through checkout) and you're in. Live classes open 30 minutes before they start, and finished classes are available as replays."
-      },
-      {
-        "q": "Can I pay with a card issued abroad?",
-        "a": "Yes. You can pay with Korean cards, easy-pay apps, and cards issued abroad (Visa, Mastercard and more)."
-      },
-      {
-        "q": "How do refunds work?",
-        "a": "Request one from My page › Payments. Mentor sessions are fully refundable up to 24 hours before the session; courses within 7 days of payment if you haven't watched a class yet."
-      },
-      {
-        "q": "Can I follow the guides as they are?",
-        "a": "They're meant to help you understand. For visa, legal and health decisions, always confirm with the relevant official agency."
-      }
-    ],
-    "finalTitle": "Make your start in Korea clearer.",
-    "finalBody": "Take your first step today with mentors, courses and the life guide.",
-    "availableNow": "Available now",
-    "explore": "Explore"
+    "priceTitle": "Alerts are free. The full roadmap is ₩9,900 a month",
+    "priceSub": "Visa alerts and basic checklists stay free",
+    "priceCta": "See pricing details"
   },
   "mentorDetail": {
     "notFound": "Mentor not found",
