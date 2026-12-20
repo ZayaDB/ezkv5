@@ -101,7 +101,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       {/* 이용 방법: 분할 스크롤 */}
-      <section data-snap id="how" className="min-h-[calc(100svh-80px)]  b3-wrap pb-16 pt-24 md:pb-20 md:pt-32">
+      <section data-snap id="how" className="flex min-h-[calc(100svh-80px)] flex-col justify-center b3-wrap py-12 md:py-10">
         <h2 className="b3-h2 mb-10 max-w-[760px] md:mb-14" data-reveal>
           {tb("howTitle")}
         </h2>
