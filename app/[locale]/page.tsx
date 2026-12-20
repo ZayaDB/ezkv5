@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CURRENT_VISAS } from "@/lib/visa/types";
 import { PLANS } from "@/lib/pricing/plans";
 import VisaChip from "@/components/visa/VisaChip";
+import SnapScroll from "@/components/home/SnapScroll";
 
 export const revalidate = 3600;
 
@@ -27,8 +28,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <div className="bg-white tracking-[-0.02em] text-[#191f28] dark:bg-night dark:text-snow">
+      <SnapScroll />
       {/* 1. 첫 화면 */}
-      <section className="mx-auto flex min-h-[calc(100svh-80px)] max-w-[1200px] flex-wrap content-center items-center justify-center gap-16 px-6 py-16 md:gap-20 md:px-8">
+      <section data-snap className="mx-auto flex min-h-[calc(100svh-80px)] snap-start snap-always max-w-[1200px] flex-wrap content-center items-center justify-center gap-16 px-6 py-16 md:gap-20 md:px-8">
         <div className="min-w-0 flex-[999_1_480px]">
           <p className="text-[17px] font-semibold text-brand dark:text-teal-dark">{t("eyebrow")}</p>
           <h1 className="mt-4 whitespace-pre-line text-[clamp(36px,5vw,56px)] font-bold leading-[1.25] tracking-[-0.04em]">
@@ -76,7 +78,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       {/* 2. LNK가 하는 일 */}
-      <section className="flex min-h-[100svh] items-center justify-center px-6 py-20 md:px-8">
+      <section data-snap className="flex min-h-[calc(100svh-80px)] snap-start snap-always items-center justify-center px-6 py-20 md:px-8">
         <div className="w-full max-w-[1200px] text-center">
           <h2 className="text-[clamp(30px,4vw,44px)] font-bold leading-[1.35] tracking-[-0.03em]">{t("whatTitle")}</h2>
           <p className="mt-4 text-[19px] text-[#4e5968] dark:text-snow-muted">{t("whatSub")}</p>
@@ -93,7 +95,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       {/* 3. 요금제 */}
-      <section className="flex min-h-[100svh] items-center justify-center bg-[#f9fafb] px-6 py-20 dark:bg-night-card/40 md:px-8">
+      <section data-snap className="flex min-h-[calc(100svh-80px)] snap-start snap-always items-center justify-center bg-[#f9fafb] px-6 py-20 dark:bg-night-card/40 md:px-8">
         <div className="w-full max-w-[1200px] text-center">
           <h2 className="text-[clamp(30px,4vw,44px)] font-bold leading-[1.35] tracking-[-0.03em]">{t("priceTitle")}</h2>
           <p className="mt-4 text-[19px] text-[#4e5968] dark:text-snow-muted">{t("priceSub")}</p>
