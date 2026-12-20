@@ -2335,7 +2335,15 @@
         "Ask in Mongolian",
         "Tap an example to open the AI assistant. Important visa questions go to an expert."
       ]
-    ]
+    ],
+    "freeChecklist": "Get the free visa document checklist",
+    "makerLine": "Built and run in Korea by a Mongolian developer.",
+    "expertLabel": "Your expert",
+    "expertCta": "View profile",
+    "makerLabel": "Who makes LNK",
+    "makerName": "Zaya",
+    "makerBody": "A frontend developer from Mongolia living in Korea. Zaya built LNK to bring visa, Korean and admission help for Mongolian students into one place, and runs it personally.",
+    "makerCta": "Contact the team"
   },
   "visaShort": {
     "D-4": "Language study",
